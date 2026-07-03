@@ -46,7 +46,7 @@ class AnomalyDetector:
         trade_side = "unknown"
         side_str = str(side).upper().strip()
         
-        sell_keywords = ["SELL", "S", "2", "FALSE", "NO", "SHORT", "CLOSE", "SELL", "ASK"]
+        sell_keywords = ["SELL", "S", "2", "FALSE", "NO", "SHORT", "CLOSE", "ASK"]
         
         if side_str in sell_keywords:
             trade_side = "sell"
@@ -105,7 +105,6 @@ class AnomalyDetector:
 
         clean = symbol.replace("-", "")
         
-        # ===== ПРОВЕРКА ПРОДАЖ =====
         if recent_sell_vol >= VOLUME_MIN_USDT and sell_ratio >= VOLUME_SPIKE_RATIO:
             state.last_alert_ts = now
             return {
